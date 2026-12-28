@@ -5,6 +5,14 @@
 pub enum Eraro {
     /// Valoro estas super la permesita limo.
     TroaValoro,
+    /// Divido per nulo estis petita.
+    DividoPerNulo,
+    /// La dimensioj de la argumentoj ne kongruas.
+    NeakordajDimensioj,
+    /// Indekso estas ekster la limoj de la tensoro.
+    IndeksoElLimoj,
+    /// Enigo estas negativa aŭ ne pozitiva, kie tio ne estas permesita.
+    NegativaValoro,
 }
 
 /// Rezulto de la kernaj operacioj.

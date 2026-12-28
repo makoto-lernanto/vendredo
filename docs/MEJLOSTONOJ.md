@@ -1,6 +1,6 @@
 # Mejloŝtonoj de Vendredo
 
-> Stato: M0 Fundamento finita loke (atendas DI) · Versio de la Cargo-laborloko: 0.0.0
+> Stato: M1 Entjera kalkulo finita loke (atendas DI) · Versio de la Cargo-laborloko: 0.1.0
 
 La normiga plano estas [PLANO.md](PLANO.md). Versia skemo: **Mejloŝtono
 `Mx` → `0.x.y`**; **Fazo `y+1` → `0.x.y`**. La unua stabila eldono post M7
@@ -10,12 +10,24 @@ estas `1.0.0`.
 
 | Fazo | Versio | Enhavo | Stato |
 | --- | --- | --- | --- |
-| 1 | `0.0.0` | laborloko, `AGENTS.md`, `justfile`, `deny.toml`, DI-skizo, biblioteka skeleto (`no_std`, `forbid(unsafe_code)`), unua Kani-pruvo (`penso_validigita`), CLI-skeleto (`--helpo`, `--versio`), `tools/` | finita loke; atendas la unuan DI-runon |
+| 1 | `0.0.0` | laborloko, `AGENTS.md`, `justfile`, `deny.toml`, DI-skizo, biblioteka skeleto (`no_std`, `forbid(unsafe_code)`), unua Kani-pruvo (`penso_validigita`), CLI-skeleto (`--helpo`, `--versio`), `tools/` | finita; unua DI verda (ĉiuj taskoj) |
 
 Eliroj de M0:
 
 - `just kontroli` verda loke;
 - DI-matrico kun la pruvo `penso_validigita` verda;
+- `miri-kontroli` kaj `permesiloj-kontroli` verda.
+
+## M1 — Entjera kalkulo (`0.1.x`)
+
+| Fazo | Versio | Enhavo | Stato |
+| --- | --- | --- | --- |
+| 1 | `0.1.0` | Q16.16 (`fiksa.rs`), saturigo kaj rondoigo, entjera sqrt/rsqrt, LUT-oj (`agoj.rs`), softmax, SplitMix64 (`elektilo.rs`), `tensoro.rs`, punkta produto kaj matrica-vektora multipliko (`matrico.rs`); pruvoj F01–F08 kaj T01–T04; oraj testoj | finita loke; atendas DI |
+
+Eliroj de M1:
+
+- `just kontroli` verda loke;
+- DI-matrico kun la pruvoj F01–F08 kaj T01–T04 verda;
 - `miri-kontroli` kaj `permesiloj-kontroli` verda.
 
 ## Pruvoj

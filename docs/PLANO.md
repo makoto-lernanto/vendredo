@@ -1,9 +1,9 @@
 # Vendredo — normiga plano
 
-> **Stato:** propono por M0. Ĉi tiu dokumento difinas la celtabulon, la
-> arĥitekturon, la protokolon kaj la pordegojn de Vendredo. Ĝi estas
-> ĝisdatigata en ĉiu mejloŝtono; la plano estas skribita laŭ la stilo de
-> MiKerno kaj Lumo.
+> **Stato:** aprobita plano; efektivigita ĝis M1 Fazo 1 (`0.1.0`). Ĉi tiu
+> dokumento difinas la celtabulon, la arĥitekturon, la protokolon kaj la
+> pordegojn de Vendredo. Ĝi estas ĝisdatigata en ĉiu mejloŝtono; la plano
+> estas skribita laŭ la stilo de MiKerno kaj Lumo.
 
 ## 1. Celoj kaj neceloj
 

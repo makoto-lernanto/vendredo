@@ -11,6 +11,14 @@
 | statikaj limoj | static limits | fiksitaj supraj limoj de §6.1 de `PLANO.md` (`libvendredo/src/limoj.rs`) |
 | `validigi_penson` | validate budget | entjera validigo de la pensbuĝeto (`0..=MAKSIMUMA_PENSO`); pruvo K02 |
 | `Eraro` / `Rezulto` | error / result | erara tipo kaj `Result<T, Eraro>` de la kerno |
+| `fiksa.rs` | fixed-point module | Q16.16 (`Q16_UNU`), saturigo (`saturi_i64`), rondoigo (`multipliki`), `dividi` |
+| `agoj.rs` | ops | entjera `sqrt_q16`/`inversa_sqrt_q16`, LUT-oj (`EXP_NEG`, `elserci_linie`), `softmax` |
+| `elektilo.rs` | sampler module | en M1 nur SplitMix64 (`Semilo`); sampolo venas en M2 |
+| `tensoro.rs` | tensor module | `Tensoro` kun vico-prema formo kaj kontrolata `indekso`/`legi` |
+| `matrico.rs` | matrix module | `punkta_produto` (`i32 × i8` → `i64`) kaj `matrica_vektora` |
+| LUT | lookup table | permane skribita `const`-tabelo kun peco-lineara interpolado |
+| PRNG | PRNG | permana SplitMix64 (`Semilo`) |
+| Q16.16 | Q16.16 fixed point | 16 entjeraj bitoj kaj 16 frakciaj bitoj en `i32` |
 | laŭetapa eldonado | staged release | Kodo-1/Vido-1 → Kodo-2/Vido-2 → … |
 | fiksita decido | fixed decision | D-01 … D-04 en `PLANO.md` §11 |
 | pensbuĝeto | thinking budget | tuta kvanto da pensunuoj por unu demando |
