@@ -36,7 +36,8 @@ fn matrica_vektora_limoj() {
 
     let mut nulo = [7i32; 2];
     assert_eq!(matrica_vektora(&[], &[], &mut nulo, 2), Ok(()));
-    assert_eq!(nulo, [0, 0]);
+    assert_eq!(nulo[0], 0);
+    assert_eq!(nulo[1], 0);
 }
 
 /// T04: malkongruaj dimensioj redonas `Eraro` kaj neniam panikas.

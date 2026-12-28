@@ -79,6 +79,22 @@ pub fn inversa_sqrt_q16(x: i32) -> Rezulto<i32> {
     Ok(valoroj as i32)
 }
 
+/// Multiplikas `diferenco` per 16-bita `frakcio` per ŝovoj kaj adicioj
+/// anstataŭ 64-bita multipliko; la rezulto estas ekzakta sen troo por
+/// la diferencoj de `i32` kaj `frakcio` en `[0, 65535]`.
+fn multipliki_frakcio(diferenco: i64, frakcio: i64) -> i64 {
+    let mut termo = diferenco;
+    let mut f = frakcio & 0xFFFF;
+    let mut produto: i64 = 0;
+    for _ in 0..16 {
+        let masko = (f & 1).wrapping_neg();
+        produto = produto.wrapping_add(termo & masko);
+        termo = termo.wrapping_shl(1);
+        f >>= 1;
+    }
+    produto
+}
+
 /// Peco-lineara elserĉo en tabelo de Q16.16-valoroj.
 ///
 /// `pozicio` estas Q16.16-indekso: `0` estas la unua elemento,
@@ -102,7 +118,8 @@ pub fn elserci_linie(valoroj: &[i32], pozicio: i32) -> i32 {
     } else {
         i64::from(valoroj[indekso + 1])
     };
-    let valoro = maldekstra + (((dekstra - maldekstra) * frakcio) >> 16);
+    let interpolita = multipliki_frakcio(dekstra - maldekstra, frakcio);
+    let valoro = maldekstra.saturating_add(interpolita >> 16);
     saturi_i64(valoro)
 }
 
@@ -112,7 +129,7 @@ pub fn elserci_linie(valoroj: &[i32], pozicio: i32) -> i32 {
 /// tabelan valoron.
 pub fn exp_negativa(x: i32) -> i32 {
     let limigita = x.clamp(0, 8 * Q16_UNU);
-    let pozicio = limigita.saturating_mul(32);
+    let pozicio = limigita << 5;
     elserci_linie(&EXP_NEG, pozicio)
 }
 

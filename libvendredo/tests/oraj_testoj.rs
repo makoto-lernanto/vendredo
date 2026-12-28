@@ -14,14 +14,21 @@ fn fiksa_oraj_elcenoj() {
     assert_eq!(multipliki(-Q16_UNU, Q16_DUONO), -Q16_DUONO);
     assert_eq!(dividi(Q16_UNU, 2 * Q16_UNU), Ok(Q16_DUONO));
     assert_eq!(dividi(1, 0), Err(Eraro::DividoPerNulo));
+    assert_eq!(dividi(i32::MIN, -1), Ok(i32::MAX));
 }
 
 #[test]
 fn sqrt_kaj_lut_oraj_elcenoj() {
     assert_eq!(entjera_sqrt(1_000_000), 1000);
+    assert_eq!(entjera_sqrt(1u64 << 62), 1u32 << 31);
+    assert_eq!(entjera_sqrt(u64::MAX), u32::MAX);
+    assert_eq!(entjera_sqrt(9_223_372_036_854_788_153), 3_037_000_499);
     assert_eq!(sqrt_q16(4 * Q16_UNU), Ok(2 * Q16_UNU));
+    assert_eq!(sqrt_q16(i32::MAX), Ok(11_863_283));
     assert_eq!(inversa_sqrt_q16(4 * Q16_UNU), Ok(Q16_DUONO));
+    assert_eq!(inversa_sqrt_q16(i32::MAX), Ok(362));
     assert_eq!(exp_negativa(Q16_UNU), 24109);
+    assert_eq!(exp_negativa(Q16_UNU / 64), 64528);
     assert_eq!(exp_negativa(8 * Q16_UNU), 22);
 }
 

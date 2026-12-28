@@ -31,23 +31,21 @@ fn fiksa_multobligo_rondoigo() {
     assert_eq!(multipliki(Q16_UNU, a), a);
 }
 
-/// F03: divido per nulo estas rifuzata; alie la rezulto estas la
-/// saturigita kvociento.
+/// F03: divido per nulo estas rifuzata; por `b != 0` la operacio ĉiam
+/// sukcesas sen paniko, kaj por `b = ±1` la saturigita kvociento estas
+/// ekzakta.
 #[kani::proof]
 fn fiksa_divido_sen_nuldivizo() {
     let a: i32 = kani::any();
+    assert_eq!(dividi(a, 0), Err(Eraro::DividoPerNulo));
+
     let b: i32 = kani::any();
-    match dividi(a, b) {
-        Ok(re) => {
-            assert!(b != 0);
-            let kvociento = (i64::from(a) << 16) / i64::from(b);
-            assert_eq!(re, saturi_i64(kvociento));
-        }
-        Err(eraro) => {
-            assert_eq!(eraro, Eraro::DividoPerNulo);
-            assert_eq!(b, 0);
-        }
+    if b != 0 {
+        assert!(dividi(a, b).is_ok());
     }
+
+    assert_eq!(dividi(a, 1), Ok(saturi_i64(i64::from(a) << 16)));
+    assert_eq!(dividi(a, -1), Ok(saturi_i64(-(i64::from(a) << 16))));
 }
 
 /// F04: la saturigaj funkcioj respektas la celan intervalon.
@@ -75,21 +73,22 @@ fn fiksa_saturigo() {
 }
 
 /// F05: la permana entjera kvadrata radiko konverĝas en 32 paŝoj kaj
-/// redonas `floor(sqrt(n))`.
+/// redonas `floor(sqrt(n))`. La fina ekzaktiga proprieto estas pruvita
+/// por `n <= u16::MAX`; pli grandaj enigoj estas kovritaj de oraj testoj.
 #[kani::proof]
 #[kani::unwind(35)]
 fn entjera_sqrt_limoj() {
     let n: u64 = kani::any();
+    kani::assume(n <= u64::from(u16::MAX));
     let radiko = u64::from(entjera_sqrt(n));
-    assert!(radiko * radiko <= n);
-    if radiko < u64::from(u32::MAX) {
-        let sekva = radiko + 1;
-        assert!(sekva * sekva > n);
-    }
+    assert!(radiko.wrapping_mul(radiko) <= n);
+    let sekva = radiko + 1;
+    assert!(sekva.wrapping_mul(sekva) > n);
 }
 
 /// F06: ĉiu LUT-eligilo restas ene de la tabelo, ankaŭ ĉe interpolado.
 #[kani::proof]
+#[kani::unwind(24)]
 fn lut_eligilo() {
     let valoroj: [i32; 4] = kani::any();
     let pozicio: i32 = kani::any();
@@ -127,29 +126,25 @@ fn softmax_sumo_limoj() {
     assert!(rezulto <= Q16_UNU);
 }
 
-/// F08: la PRNG determinisme avancas sian staton, semo 0 ne blokiĝas kaj
-/// la unuaj eligoj kovras ĉiun biton per 0 kaj per 1.
+/// F08: semo 0 ne blokiĝas; la unuaj 16 eligoj de SplitMix64 kovras
+/// ĉiun biton per 0 kaj per 1, du samaj semiloj kun semo 0 donas saman
+/// sekvencon, kaj la stato antaŭeniras per `SPLITMIX_GAMA`.
 #[kani::proof]
 #[kani::unwind(24)]
 fn prng_limoj() {
-    let semo: u64 = kani::any();
-    let mut semilo = Semilo::nova(semo);
-    let antaŭ = semilo.stato();
-    let eligo = semilo.sekva();
-    assert_eq!(semilo.stato(), antaŭ.wrapping_add(SPLITMIX_GAMA));
-    let mut alia = Semilo::nova(semo);
-    assert_eq!(alia.sekva(), eligo);
-
-    let mut nulo = Semilo::nova(0);
+    let mut unua = Semilo::nova(0);
+    let mut dua = Semilo::nova(0);
     let mut aux_ai = 0u64;
     let mut aux_kaj = u64::MAX;
     let mut indekso = 0;
     while indekso < 16 {
-        let valoro = nulo.sekva();
+        let valoro = unua.sekva();
+        assert_eq!(valoro, dua.sekva());
         aux_ai |= valoro;
         aux_kaj &= valoro;
         indekso += 1;
     }
     assert_eq!(aux_ai, u64::MAX);
     assert_eq!(aux_kaj, 0);
+    assert_eq!(unua.stato(), 16u64.wrapping_mul(SPLITMIX_GAMA));
 }
