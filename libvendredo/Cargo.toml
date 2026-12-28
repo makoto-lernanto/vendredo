@@ -1,0 +1,19 @@
+[package]
+name = "libvendredo"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "La inferenca kerno de Vendredo: submodeloj Kodo kaj Vido, sen dependaĵoj"
+
+[lib]
+path = "src/lib.rs"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(kani)"] }
+
+[lints.clippy]
+float_arithmetic = "deny"
+
+[dependencies]

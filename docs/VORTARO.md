@@ -8,7 +8,9 @@
 | disponilo | allocator / router | decidas la dividon de la pensbuĝeto |
 | taksiilo | scorer | taksas ordonon: `Regula` aŭ `Lemita` |
 | divido | split / allocation | `Divido { kodo, vido }` |
-| statikaj limoj | static limits | fiksitaj supraj limoj de §6.1 de `PLANO.md` |
+| statikaj limoj | static limits | fiksitaj supraj limoj de §6.1 de `PLANO.md` (`libvendredo/src/limoj.rs`) |
+| `validigi_penson` | validate budget | entjera validigo de la pensbuĝeto (`0..=MAKSIMUMA_PENSO`); pruvo K02 |
+| `Eraro` / `Rezulto` | error / result | erara tipo kaj `Result<T, Eraro>` de la kerno |
 | laŭetapa eldonado | staged release | Kodo-1/Vido-1 → Kodo-2/Vido-2 → … |
 | fiksita decido | fixed decision | D-01 … D-04 en `PLANO.md` §11 |
 | pensbuĝeto | thinking budget | tuta kvanto da pensunuoj por unu demando |

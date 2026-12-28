@@ -411,7 +411,7 @@ Kial ĉi tiuj valoroj:
 | E02 | `frua_fino` | `<fino>` tuj finas la pensadon |
 | E03 | `redisdonado_en_pensado` | la transigita buĝeto ne superas la reston |
 | K01 | `komandparsero_tuteca` | ajna eniglinio donas `Ordonon | Eraro`, neniam panikon |
-| K02 | `entjera_parse_sen_troo` | nombraj argumentoj ne troas la statikajn limojn |
+| K02 | `penso_validigita` | `validigi_penson` akceptas ĝuste `0..=MAKSIMUMA_PENSO`; `Ok` ⇒ en limoj, `Err` ⇒ super la limo |
 | M01 | `eniga_indico_en_vortaro` | enigaj ĵetonaj indeksoj estas validaj |
 | M02 | `antaueniro_sen_paniko` | antaŭeniro neniam panikas por valida agordo |
 | M03 | `eligaj_logitoj_longas_vortaron` | la eliga tavolo produktas precize `vortaro` logitojn |
@@ -448,6 +448,7 @@ vendredo/
 │   └── src/
 │       ├── lib.rs
 │       ├── eraro.rs
+│       ├── limoj.rs          # statikaj limoj kaj validigo (M0)
 │       ├── fiksa.rs          # Q16.16, saturigo, rondoigo
 │       ├── tensoro.rs
 │       ├── matrico.rs        # punkta produto, matrica-vektora
@@ -467,6 +468,7 @@ vendredo/
 │       ├── kunfando.rs       # gvidanto/kritikanto, kuniĝo
 │       ├── protokolo.rs      # ordonparsero (sen E/E)
 │       └── pruvoj/           # #[cfg(kani)] harnessoj
+│           ├── limoj.rs      # K02 (M0)
 │           ├── aritmetiko.rs
 │           ├── tensoro.rs
 │           ├── atento.rs

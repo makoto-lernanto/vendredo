@@ -1,0 +1,21 @@
+[package]
+name = "vendredo"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "La komandlinio de Vendredo: Esperantaj komandoj por Kodo kaj Vido"
+
+[[bin]]
+name = "vendredo"
+path = "src/main.rs"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(kani)"] }
+
+[lints.clippy]
+float_arithmetic = "deny"
+
+[dependencies]
+libvendredo = { path = "../libvendredo" }

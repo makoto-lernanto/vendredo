@@ -11,9 +11,13 @@ Rust. Ĝi konsistas el du submodeloj:
 Laŭ la homa instrukcio, la **disponilo** de Vendredo mem decidas, kiom da
 pensintenseco (pensunuoj) ricevas Kodo kaj kiom Vido.
 
-> **Statuso:** planado (`0.0.0`). La normiga plano estas
-> [docs/PLANO.md](docs/PLANO.md); la unua terminaro estas
-> [docs/VORTARO.md](docs/VORTARO.md).
+> **Statuso:** M0 Fundamento — fundamenta skeleto.
+> **Versio:** 0.0.0 (Cargo-laborloko)
+
+La normiga plano estas [docs/PLANO.md](docs/PLANO.md); la terminaro estas
+[docs/VORTARO.md](docs/VORTARO.md); la progreso estas en
+[docs/MEJLOSTONOJ.md](docs/MEJLOSTONOJ.md) kaj la pruvokatalogo en
+[docs/PRUVOJ.md](docs/PRUVOJ.md).
 
 ## Nemalŝanĝeblaj limoj
 
@@ -77,4 +81,15 @@ pensintenseco (pensunuoj) ricevas Kodo kaj kiom Vido.
 | Vojo | Enhavo |
 | --- | --- |
 | `docs/PLANO.md` | la normiga plano: arĥitekturo, disponilo, protokolo, pruvoj, mejloŝtonoj |
+| `docs/MEJLOSTONOJ.md` | la progreso de la mejloŝtonoj |
+| `docs/PRUVOJ.md` | la pruvokatalogo (Kani-harnessoj) |
 | `docs/VORTARO.md` | terminaro Esperanto / angla / rimarko |
+| `AGENTS.md` | laborreguloj por la projekto |
+
+## Rapida starto
+
+```sh
+just kontroli      # loka kvalita pordego (sen Kani)
+cargo run -p vendredo -- --versio
+cargo run -p vendredo -- --helpo
+```
