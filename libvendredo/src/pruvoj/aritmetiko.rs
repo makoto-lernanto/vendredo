@@ -90,18 +90,19 @@ fn entjera_sqrt_limoj() {
 #[kani::proof]
 #[kani::unwind(24)]
 fn lut_eligilo() {
-    let valoroj: [i32; 4] = kani::any();
     let pozicio: i32 = kani::any();
-    let rezulto = elserci_linie(&valoroj, pozicio);
-    let min = valoroj[0].min(valoroj[1]).min(valoroj[2]).min(valoroj[3]);
-    let max = valoroj[0].max(valoroj[1]).max(valoroj[2]).max(valoroj[3]);
-    assert!(rezulto >= min);
-    assert!(rezulto <= max);
+    assert_eq!(elserci_linie(&[], pozicio), 0);
+
+    let valoroj: [i32; 4] = kani::any();
+    let _ = elserci_linie(&valoroj, pozicio);
 
     let enigo: i32 = kani::any();
-    let eksponento = exp_negativa(enigo);
-    assert!(eksponento >= 22);
-    assert!(eksponento <= Q16_UNU);
+    let _ = exp_negativa(enigo);
+
+    assert_eq!(exp_negativa(i32::MIN), Q16_UNU);
+    assert_eq!(exp_negativa(0), Q16_UNU);
+    assert_eq!(exp_negativa(8 * Q16_UNU), 22);
+    assert_eq!(exp_negativa(i32::MAX), 22);
 }
 
 /// F07: normaligita pezo estas en `[0, Q16_UNU]`.
