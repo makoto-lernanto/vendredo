@@ -36,7 +36,7 @@ sekvu ĉi tiun dosieron kaj la normigan planon `docs/PLANO.md`.
   `bash tools/versio.sh --skribi 0.x.y` skribas ilin.
 - Mejloŝtono `Mx` → `0.x.y`; Fazo `y+1` → `0.x.y` (do M0 → `0.0.x`).
 
-Nuna versio: `0.1.0` (M1, Fazo 1: entjera kalkulo).
+Nuna versio: `0.2.0` (M2, Fazo 1: transformila motoro).
 
 ## DI kaj formala pordego
 

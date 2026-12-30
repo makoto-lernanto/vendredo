@@ -20,3 +20,16 @@ unu pruvo po tasko; la plena plano estas en [PLANO.md](PLANO.md) §7.
 | `punkta_produto_sen_troo` | `libvendredo/src/pruvoj/matrico.rs` | T02: `|i32 × i8| ≤ 2^38` kaj `MAKSIMUMA_D_FF × 2^38 < i64::MAX`; la `saturating_add`-akumulilo neniam troas aŭ panikas. |
 | `matrica_vektora_limoj` | `libvendredo/src/pruvoj/matrico.rs` | T03: 2 × 2 matrica-vektora produto skribas la saturigitan punktan produton en ĉiun eligon; nula kolumna dimensio skribas nulojn. |
 | `dimensiaj_eraroj_sen_paniko` | `libvendredo/src/pruvoj/matrico.rs` | T04: malkongruaj longoj de `punkta_produto`, `matrica_vektora` kaj `Tensoro::nova` redonas `Eraro` sen paniko; troaj dimensioj kaj troa formo redonas `TroaValoro`. |
+| `rospecia_indico` | `libvendredo/src/pruvoj/atento.rs` | A01: la RoPE-indico ĉiam restas ene de `SIN_KVARTO`; `sin_kosinuso` kaj `apliki_ropecion` neniam panikas por valida kapodimensio kaj pozicio. |
+| `kv_kasmemora_skribo` | `libvendredo/src/pruvoj/atento.rs` | A02: skribo kaj legado de KV-kaŝmemoro respektas la longon, la indeksojn kaj `MAKSIMUMA_KUNTEKSTO`. |
+| `atentaj_pezoj_limoj` | `libvendredo/src/pruvoj/atento.rs` | A03: atentaj pezoj restas en `[0, Q16_UNU]`, ilia sumo ne superas `Q16_UNU`, kaj la pezita valora sumo sukcesas. |
+| `kauza_masko` | `libvendredo/src/pruvoj/atento.rs` | A04: estontaj pozicioj ricevas pezon `0` kaj ne influas la pezojn de la pasinteco. |
+| `kunteksta_limo` | `libvendredo/src/pruvoj/atento.rs` | A05: `validigi_kuntekston` akceptas ĝuste `1..=MAKSIMUMA_KUNTEKSTO`; pli longa kunteksto estas rifuzata. |
+| `tokeniza_rondiro` | `libvendredo/src/pruvoj/vortaro.rs` | V01: `malkodigi(kodigi(b)) == b` por ĉiu mallonga bajtsekvenco. |
+| `tokenizilo_sen_eliro` | `libvendredo/src/pruvoj/vortaro.rs` | V02: kodigo kaj malkodigo neniam panikas aŭ skribas preter la eligbufro; tro malgranda bufro redonas `NesuficaBufro`. |
+| `tokeniza_eliglongo` | `libvendredo/src/pruvoj/vortaro.rs` | V03: la eliglongo de kodigo neniam superas la eniglongon. |
+| `kunfanda_buklo_finigas` | `libvendredo/src/pruvoj/vortaro.rs` | V04: la BPE-kunfanda buklo finiĝas en barita nombro da paŝoj kaj kunfandas laŭ la regulo. |
+| `elektita_indico_en_vortaro` | `libvendredo/src/pruvoj/elektilo.rs` | S01: la elektita ĵetono ĉiam estas ene de la vortaro, ankaŭ ĉe avara elekto. |
+| `topk_topp_limoj` | `libvendredo/src/pruvoj/elektilo.rs` | S02: la sojloj de top-k kaj top-p respektas la logitajn kaj probablajn limojn. |
+| `avara_argmax` | `libvendredo/src/pruvoj/elektilo.rs` | S03: avara elekto redonas validan indekson kun la plej granda logito. |
+| `prng_determinismo` | `libvendredo/src/pruvoj/elektilo.rs` | S04: sama semo kaj sama vokosekvenco donas saman eligon kaj saman staton. |

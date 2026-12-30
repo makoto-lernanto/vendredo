@@ -12,8 +12,8 @@
 | `validigi_penson` | validate budget | entjera validigo de la pensbuĝeto (`0..=MAKSIMUMA_PENSO`); pruvo K02 |
 | `Eraro` / `Rezulto` | error / result | erara tipo kaj `Result<T, Eraro>` de la kerno |
 | `fiksa.rs` | fixed-point module | Q16.16 (`Q16_UNU`), saturigo (`saturi_i64`), rondoigo (`multipliki`), `dividi` |
-| `agoj.rs` | ops | entjera `sqrt_q16`/`inversa_sqrt_q16`, LUT-oj (`EXP_NEG`, `elserci_linie`), `softmax` |
-| `elektilo.rs` | sampler module | en M1 nur SplitMix64 (`Semilo`); sampolo venas en M2 |
+| `agoj.rs` | ops | entjera `sqrt_q16`/`inversa_sqrt_q16`, LUT-oj (`EXP_NEG`, `SIN_KVARTO`, `ROPE_FREKV`, `elserci_linie`), `RMSNorm`, `RoPE`, `SwiGLU`-aktivigo, `softmax` |
+| `elektilo.rs` | sampler module | SplitMix64 (`Semilo`) kaj elektilo (`Sampolo`, `elekti`, `argmax`, `sojlo_topk`, `sojlo_topp`) |
 | `tensoro.rs` | tensor module | `Tensoro` kun vico-prema formo kaj kontrolata `indekso`/`legi` |
 | `matrico.rs` | matrix module | `punkta_produto` (`i32 × i8` → `i64`) kaj `matrica_vektora` |
 | LUT | lookup table | permane skribita `const`-tabelo kun peco-lineara interpolado |
@@ -33,10 +33,10 @@
 | superregado | override | uzanta komando superregas la disponilon |
 | redisdonado | reallocation | donaci restan buĝeton al la alia submodelo |
 | fiksa komo | fixed point | Q16.16 en `i32`, akumulilo en `i64` |
-| transformilo | transformer | decoder-only transformilo |
-| atento | attention | kaŭza mem-atento |
-| kaŝmemoro | KV cache | KV-kaŝmemoro de la transformilo |
-| vortaro | vocabulary / tokenizer | `vortaro.rs`, `tokenizilo.rs` |
+| transformilo | transformer | decoder-only transformilo (`transformilo.rs`: `Agordo`, `Pezoj`, `antaueniri`) |
+| atento | attention | kaŭza mem-atento (`atento.rs`: `apliki_ropecion`, `atentaj_pezoj`, `atentaj_valoroj`) |
+| kaŝmemoro | KV cache | KV-kaŝmemoro de la transformilo (`kasmemoro.rs`: `Kasmemoro`) |
+| vortaro | vocabulary / tokenizer | `vortaro.rs` (`Vortaro`, `Speciala`) kaj `tokenizilo.rs` (`Kunfando`, `kodigi`, `malkodigi`) |
 | pesilo | weight loader | `pesilo.rs` |
 | pezformato VRD1 | weight format VRD1 | `VRD1` + Esperanta kapo |
 | elektilo | sampler | avara / temperaturo / top-k / top-p |

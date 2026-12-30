@@ -45,6 +45,20 @@ pub fn validigi_penson(valoro: u32) -> Rezulto<u16> {
     }
 }
 
+/// Validigas la longon de kunteksto (eno + eligo).
+///
+/// # Eraroj
+///
+/// Redonas `Eraro::TroaValoro`, se `valoro` estas nulo aŭ superas
+/// `MAKSIMUMA_KUNTEKSTO`.
+pub fn validigi_kuntekston(valoro: usize) -> Rezulto<usize> {
+    if valoro == 0 || valoro > usize::from(MAKSIMUMA_KUNTEKSTO) {
+        Err(Eraro::TroaValoro)
+    } else {
+        Ok(valoro)
+    }
+}
+
 #[cfg(test)]
 mod testoj {
     use super::*;
@@ -66,5 +80,14 @@ mod testoj {
             Err(Eraro::TroaValoro)
         );
         assert_eq!(validigi_penson(u32::MAX), Err(Eraro::TroaValoro));
+    }
+
+    #[test]
+    fn kunteksto_validigita() {
+        assert_eq!(validigi_kuntekston(0), Err(Eraro::TroaValoro));
+        assert_eq!(validigi_kuntekston(1), Ok(1));
+        let maks = usize::from(MAKSIMUMA_KUNTEKSTO);
+        assert_eq!(validigi_kuntekston(maks), Ok(maks));
+        assert_eq!(validigi_kuntekston(maks + 1), Err(Eraro::TroaValoro));
     }
 }

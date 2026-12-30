@@ -6,21 +6,27 @@
 //! `unsafe_code`, sen eksteraj dependaĵoj kaj nur entjera.
 //!
 //! La normiga plano estas `docs/PLANO.md`. M0 liveris la statikajn limojn
-//! kaj ties validigon; M1 aldonas la entjeran kalkulan tavolon: Q16.16,
-//! saturigon, tensorojn, punktan produton, matricajn kernojn, LUT-ojn,
-//! entjeran sqrt kaj PRNG. La transformila motoro venas en M2.
+//! kaj ties validigon; M1 aldonis la entjeran kalkulan tavolon (Q16.16,
+//! saturigo, tensoroj, matrico, LUT-oj, entjera sqrt kaj PRNG); M2 aldonas
+//! la transformilan motoron: vortaron, bajtnivelan tokenizilon, RMSNorm,
+//! RoPE, kaŭzan MHA kun KV-kaŝmemoro, SwiGLU, eligtavolon kaj elektilon.
 
 #![no_std]
 #![forbid(unsafe_code)]
 #![deny(missing_docs)]
 
 pub mod agoj;
+pub mod atento;
 pub mod elektilo;
 pub mod eraro;
 pub mod fiksa;
+pub mod kasmemoro;
 pub mod limoj;
 pub mod matrico;
 pub mod tensoro;
+pub mod tokenizilo;
+pub mod transformilo;
+pub mod vortaro;
 
 #[cfg(kani)]
 mod pruvoj;

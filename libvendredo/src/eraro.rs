@@ -13,6 +13,10 @@ pub enum Eraro {
     IndeksoElLimoj,
     /// Enigo estas negativa aŭ ne pozitiva, kie tio ne estas permesita.
     NegativaValoro,
+    /// Ĵetono ne apartenas al la vortaro.
+    NevalidaJetono,
+    /// La provizita eligbufro estas tro malgranda.
+    NesuficaBufro,
 }
 
 /// Rezulto de la kernaj operacioj.

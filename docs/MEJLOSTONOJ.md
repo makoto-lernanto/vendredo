@@ -1,6 +1,6 @@
 # Mejloŝtonoj de Vendredo
 
-> Stato: M1 Entjera kalkulo finita loke (atendas DI) · Versio de la Cargo-laborloko: 0.1.0
+> Stato: M2 Transformila motoro finita loke (atendas DI) · Versio de la Cargo-laborloko: 0.2.0
 
 La normiga plano estas [PLANO.md](PLANO.md). Versia skemo: **Mejloŝtono
 `Mx` → `0.x.y`**; **Fazo `y+1` → `0.x.y`**. La unua stabila eldono post M7
@@ -28,6 +28,19 @@ Eliroj de M1:
 
 - `just kontroli` verda loke;
 - DI-matrico kun la pruvoj F01–F08 kaj T01–T04 verda;
+- `miri-kontroli` kaj `permesiloj-kontroli` verda.
+
+## M2 — Transformila motoro (`0.2.x`)
+
+| Fazo | Versio | Enhavo | Stato |
+| --- | --- | --- | --- |
+| 1 | `0.2.0` | bajtnivela tokenizilo kun nedevigaj BPE-kunfandoj (`tokenizilo.rs`, `vortaro.rs`), enigaĵo, RMSNorm, RoPE, kaŭza MHA (`atento.rs`), KV-kaŝmemoro (`kasmemoro.rs`), SwiGLU, eliga tavolo (`transformilo.rs`), elektilo kun avara/temperaturo/top-k/top-p (`elektilo.rs`); pruvoj A01–A05, V01–V04 kaj S01–S04; ludilo-transformilo generas tekston | finita loke; atendas DI |
+
+Eliroj de M2:
+
+- `just kontroli` verda loke;
+- DI-matrico kun la pruvoj A01–A05, V01–V04 kaj S01–S04 verda;
+- oraj elĉenoj de la ludilo-transformilo, bit-identaj sur `x86_64` kaj `arm64`;
 - `miri-kontroli` kaj `permesiloj-kontroli` verda.
 
 ## Pruvoj
