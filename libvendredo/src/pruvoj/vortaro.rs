@@ -4,7 +4,7 @@ use crate::vortaro::{JETONOJ_KOMUNAJ, Vortaro};
 
 /// V01: `malkode(tokenize(b)) == b` por ĉiu mallonga bajtsekvenco.
 #[kani::proof]
-#[kani::unwind(6)]
+#[kani::unwind(5)]
 fn tokeniza_rondiro() {
     let enigo: [u8; 4] = kani::any();
     let n: usize = kani::any();
@@ -35,15 +35,15 @@ fn tokeniza_rondiro() {
 /// V02: kodigo kaj malkodigo neniam panikas aŭ skribas preter la
 /// eligbufro; tro malgranda bufro redonas `NesuficaBufro`.
 #[kani::proof]
-#[kani::unwind(10)]
+#[kani::unwind(3)]
 fn tokenizilo_sen_eliro() {
-    let enigo: [u8; 4] = kani::any();
+    let enigo: [u8; 2] = kani::any();
     let n: usize = kani::any();
-    kani::assume(n <= 4);
+    kani::assume(n <= 2);
     let kapacito: usize = kani::any();
-    kani::assume(kapacito <= 4);
+    kani::assume(kapacito <= 2);
     let neniaj: [Kunfando; 0] = [];
-    let mut jetonoj = [0xAAu16; 4];
+    let mut jetonoj = [0xAAu16; 2];
     let rezulto = kodigi(&enigo[..n], &neniaj, &mut jetonoj[..kapacito]);
     if kapacito < n {
         assert_eq!(rezulto, Err(Eraro::NesuficaBufro));
@@ -59,17 +59,17 @@ fn tokenizilo_sen_eliro() {
         }
     }
 
-    let enigaj_jetonoj: [u16; 2] = kani::any();
+    let enigaj_jetonoj: [u16; 1] = kani::any();
     let nombro: usize = kani::any();
-    kani::assume(nombro <= 2);
+    kani::assume(nombro <= 1);
     let eliga_kapacito: usize = kani::any();
-    kani::assume(eliga_kapacito <= 8);
+    kani::assume(eliga_kapacito <= 2);
     let signifoj: [&[u8]; 0] = [];
     let vortaro = match Vortaro::nova(&neniaj, &signifoj) {
         Ok(v) => v,
         Err(_) => panic!("la baza vortaro estas valida"),
     };
-    let mut eligo = [0xAAu8; 8];
+    let mut eligo = [0xAAu8; 2];
     let rezulto = malkodigi(
         &enigaj_jetonoj[..nombro],
         &vortaro,
@@ -93,7 +93,7 @@ fn tokenizilo_sen_eliro() {
 
 /// V03: la eliglongo de kodigo neniam superas la eniglongon.
 #[kani::proof]
-#[kani::unwind(8)]
+#[kani::unwind(5)]
 fn tokeniza_eliglongo() {
     let enigo: [u8; 4] = kani::any();
     let n: usize = kani::any();

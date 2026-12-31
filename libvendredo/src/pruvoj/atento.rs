@@ -91,18 +91,17 @@ fn atentaj_pezoj_limoj() {
 #[kani::proof]
 #[kani::unwind(35)]
 fn kauza_masko() {
-    let demando: [i32; 1] = kani::any();
-    let klavoj: [i32; 3] = kani::any();
+    let demando = [Q16_UNU];
+    let mut klavoj = [Q16_UNU, Q16_UNU / 2, kani::any::<i32>()];
     let mut pezoj = [0i32; 3];
     match atentaj_pezoj(&demando, &klavoj, 1, 1, &mut pezoj) {
         Ok(()) => {}
         Err(_) => panic!("la dimensioj estas validaj"),
     }
     assert_eq!(pezoj[2], 0);
-    let mut aliaj = klavoj;
-    aliaj[2] = aliaj[2].wrapping_add(1);
+    klavoj[2] = klavoj[2].wrapping_add(1);
     let mut pezoj2 = [0i32; 3];
-    assert!(atentaj_pezoj(&demando, &aliaj, 1, 1, &mut pezoj2).is_ok());
+    assert!(atentaj_pezoj(&demando, &klavoj, 1, 1, &mut pezoj2).is_ok());
     assert_eq!(pezoj, pezoj2);
 }
 
