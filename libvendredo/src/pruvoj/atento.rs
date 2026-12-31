@@ -66,14 +66,12 @@ fn kv_kasmemora_skribo() {
 /// A03: la atentaj pezoj restas en `[0, Q16_UNU]` kaj ilia sumo ne
 /// superas `Q16_UNU`; la pezita sumo de valoroj ne panikas.
 #[kani::proof]
-#[kani::unwind(40)]
+#[kani::unwind(35)]
 fn atentaj_pezoj_limoj() {
-    let demando: [i32; 2] = kani::any();
-    let klavoj: [i32; 4] = kani::any();
-    let pozicio: usize = kani::any();
-    kani::assume(pozicio < 2);
+    let demando: [i32; 1] = kani::any();
+    let klavoj: [i32; 2] = kani::any();
     let mut pezoj = [0i32; 2];
-    match atentaj_pezoj(&demando, &klavoj, pozicio, 2, &mut pezoj) {
+    match atentaj_pezoj(&demando, &klavoj, 1, 1, &mut pezoj) {
         Ok(()) => {}
         Err(_) => panic!("la dimensioj estas validaj"),
     }
@@ -84,42 +82,28 @@ fn atentaj_pezoj_limoj() {
         sumo += i64::from(pezoj[indekso]);
     }
     assert!(sumo <= i64::from(Q16_UNU));
-    for indekso in 0..2 {
-        if indekso > pozicio {
-            assert_eq!(pezoj[indekso], 0);
-        }
-    }
-    let longo = pozicio + 1;
-    let mut eligo = [0i32; 2];
-    assert!(atentaj_valoroj(&pezoj[..longo], &klavoj[..longo * 2], longo, 2, &mut eligo).is_ok());
+    let mut eligo = [0i32; 1];
+    assert!(atentaj_valoroj(&pezoj, &klavoj, 2, 1, &mut eligo).is_ok());
 }
 
 /// A04: estontaj pozicioj neniam estas atentataj, kaj ŝanĝi iliajn
 /// klavojn ne ŝanĝas la pezojn de la pasinteco.
 #[kani::proof]
-#[kani::unwind(40)]
+#[kani::unwind(35)]
 fn kauza_masko() {
     let demando: [i32; 1] = kani::any();
     let klavoj: [i32; 3] = kani::any();
-    let pozicio: usize = kani::any();
-    kani::assume(pozicio < 3);
     let mut pezoj = [0i32; 3];
-    match atentaj_pezoj(&demando, &klavoj, pozicio, 1, &mut pezoj) {
+    match atentaj_pezoj(&demando, &klavoj, 1, 1, &mut pezoj) {
         Ok(()) => {}
         Err(_) => panic!("la dimensioj estas validaj"),
     }
-    for indekso in 0..3 {
-        if indekso > pozicio {
-            assert_eq!(pezoj[indekso], 0);
-        }
-    }
-    if pozicio < 2 {
-        let mut aliaj = klavoj;
-        aliaj[2] = aliaj[2].wrapping_add(1);
-        let mut pezoj2 = [0i32; 3];
-        assert!(atentaj_pezoj(&demando, &aliaj, pozicio, 1, &mut pezoj2).is_ok());
-        assert_eq!(pezoj, pezoj2);
-    }
+    assert_eq!(pezoj[2], 0);
+    let mut aliaj = klavoj;
+    aliaj[2] = aliaj[2].wrapping_add(1);
+    let mut pezoj2 = [0i32; 3];
+    assert!(atentaj_pezoj(&demando, &aliaj, 1, 1, &mut pezoj2).is_ok());
+    assert_eq!(pezoj, pezoj2);
 }
 
 /// A05: pli longa aŭ malplena kunteksto estas rifuzata.

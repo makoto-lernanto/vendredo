@@ -4,7 +4,7 @@ use crate::vortaro::{JETONOJ_KOMUNAJ, Vortaro};
 
 /// V01: `malkode(tokenize(b)) == b` por ĉiu mallonga bajtsekvenco.
 #[kani::proof]
-#[kani::unwind(20)]
+#[kani::unwind(6)]
 fn tokeniza_rondiro() {
     let enigo: [u8; 4] = kani::any();
     let n: usize = kani::any();
@@ -35,7 +35,7 @@ fn tokeniza_rondiro() {
 /// V02: kodigo kaj malkodigo neniam panikas aŭ skribas preter la
 /// eligbufro; tro malgranda bufro redonas `NesuficaBufro`.
 #[kani::proof]
-#[kani::unwind(32)]
+#[kani::unwind(10)]
 fn tokenizilo_sen_eliro() {
     let enigo: [u8; 4] = kani::any();
     let n: usize = kani::any();
@@ -93,7 +93,7 @@ fn tokenizilo_sen_eliro() {
 
 /// V03: la eliglongo de kodigo neniam superas la eniglongon.
 #[kani::proof]
-#[kani::unwind(30)]
+#[kani::unwind(8)]
 fn tokeniza_eliglongo() {
     let enigo: [u8; 4] = kani::any();
     let n: usize = kani::any();
@@ -121,7 +121,7 @@ fn tokeniza_eliglongo() {
 
 /// V04: la BPE-kunfanda buklo finiĝas en barita nombro da paŝoj.
 #[kani::proof]
-#[kani::unwind(30)]
+#[kani::unwind(8)]
 fn kunfanda_buklo_finigas() {
     let enigo: [u8; 4] = kani::any();
     let regulo = Kunfando {

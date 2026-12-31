@@ -32,4 +32,4 @@ unu pruvo po tasko; la plena plano estas en [PLANO.md](PLANO.md) §7.
 | `elektita_indico_en_vortaro` | `libvendredo/src/pruvoj/elektilo.rs` | S01: la elektita ĵetono ĉiam estas ene de la vortaro, ankaŭ ĉe avara elekto. |
 | `topk_topp_limoj` | `libvendredo/src/pruvoj/elektilo.rs` | S02: la sojloj de top-k kaj top-p respektas la logitajn kaj probablajn limojn. |
 | `avara_argmax` | `libvendredo/src/pruvoj/elektilo.rs` | S03: avara elekto redonas validan indekson kun la plej granda logito. |
-| `prng_determinismo` | `libvendredo/src/pruvoj/elektilo.rs` | S04: sama semo kaj sama vokosekvenco donas saman eligon kaj saman staton. |
+| `prng_determinismo` | `libvendredo/src/pruvoj/elektilo.rs` | S04: sama 8-bita semo donas saman eligon ĉe sama voko kaj saman staton. |

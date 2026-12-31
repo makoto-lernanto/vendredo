@@ -79,20 +79,11 @@ pub fn inversa_sqrt_q16(x: i32) -> Rezulto<i32> {
     Ok(valoroj as i32)
 }
 
-/// Multiplikas `diferenco` per 16-bita `frakcio` per ŝovoj kaj adicioj
-/// anstataŭ 64-bita multipliko; la rezulto estas ekzakta sen troo por
-/// la diferencoj de `i32` kaj `frakcio` en `[0, 65535]`.
+/// Multiplikas `diferenco` per 16-bita `frakcio`; la rezulto estas
+/// ekzakta sen troo por la diferencoj de `i32` kaj `frakcio` en
+/// `[0, 65535]`.
 fn multipliki_frakcio(diferenco: i64, frakcio: i64) -> i64 {
-    let mut termo = diferenco;
-    let mut f = frakcio & 0xFFFF;
-    let mut produto: i64 = 0;
-    for _ in 0..16 {
-        let masko = (f & 1).wrapping_neg();
-        produto = produto.wrapping_add(termo & masko);
-        termo = termo.wrapping_shl(1);
-        f >>= 1;
-    }
-    produto
+    diferenco * (frakcio & 0xFFFF)
 }
 
 /// Peco-lineara elserĉo en tabelo de Q16.16-valoroj.
