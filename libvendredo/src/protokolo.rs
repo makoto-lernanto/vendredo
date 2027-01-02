@@ -47,16 +47,23 @@ pub enum Ordo<'a> {
 }
 
 fn komanda_peco(linio: &[u8]) -> (&[u8], &[u8]) {
-    match linio.iter().position(|b| matches!(b, b' ' | b'\t')) {
-        Some(p) => {
-            let argumento = linio[p..]
-                .iter()
-                .position(|b| !matches!(b, b' ' | b'\t'))
-                .map_or(&linio[linio.len()..], |q| &linio[p + q..]);
-            (&linio[..p], argumento)
+    let mut fino = 0;
+    while let Some(bajto) = linio.get(fino) {
+        if matches!(bajto, b' ' | b'\t') {
+            break;
         }
-        None => (linio, &linio[linio.len()..]),
+        fino += 1;
     }
+    let komando = linio.get(..fino).unwrap_or(&[]);
+    let mut komenco = fino;
+    while let Some(bajto) = linio.get(komenco) {
+        if !matches!(bajto, b' ' | b'\t') {
+            break;
+        }
+        komenco += 1;
+    }
+    let argumento = linio.get(komenco..).unwrap_or(&[]);
+    (komando, argumento)
 }
 
 fn entjero_peco(longo: &[u8]) -> Option<u16> {
@@ -82,17 +89,38 @@ fn argumento_teksta(argumento: &[u8]) -> Result<&[u8], OrdonEraro> {
 }
 
 fn du_entjeroj(argumento: &[u8]) -> Option<(u16, u16)> {
-    let unua = argumento.iter().position(|b| matches!(b, b' ' | b'\t'))?;
-    let rest = argumento[unua..]
-        .iter()
-        .position(|b| !matches!(b, b' ' | b'\t'))
-        .map(|q| &argumento[unua + q..])?;
-    let dua = rest
-        .iter()
-        .position(|b| matches!(b, b' ' | b'\t'))
-        .unwrap_or(rest.len());
-    let kodo = entjero_peco(&argumento[..unua])?;
-    let vido = entjero_peco(&rest[..dua])?;
+    let mut disigilo = 0;
+    while let Some(bajto) = argumento.get(disigilo) {
+        if matches!(bajto, b' ' | b'\t') {
+            break;
+        }
+        disigilo += 1;
+    }
+    if disigilo == argumento.len() {
+        return None;
+    }
+    let kodo = entjero_peco(argumento.get(..disigilo)?)?;
+    let mut komenco = disigilo;
+    while let Some(bajto) = argumento.get(komenco) {
+        if !matches!(bajto, b' ' | b'\t') {
+            break;
+        }
+        komenco += 1;
+    }
+    let mut fino = komenco;
+    while let Some(bajto) = argumento.get(fino) {
+        if matches!(bajto, b' ' | b'\t') {
+            break;
+        }
+        fino += 1;
+    }
+    let vido = entjero_peco(argumento.get(komenco..fino)?)?;
+    while let Some(bajto) = argumento.get(fino) {
+        if !matches!(bajto, b' ' | b'\t') {
+            return None;
+        }
+        fino += 1;
+    }
     Some((kodo, vido))
 }
 
@@ -152,6 +180,11 @@ mod testoj {
         assert_eq!(legi_ordono(b"helpo"), Ok(Ordo::Helpo));
         assert_eq!(legi_ordono(b"penso alta"), Ok(Ordo::Penso(64)));
         assert_eq!(legi_ordono(b"divido 16 32"), Ok(Ordo::Divido(16, 32)));
+        assert_eq!(legi_ordono(b"divido\t16\t32  "), Ok(Ordo::Divido(16, 32)));
+        assert_eq!(
+            legi_ordono(b"divido 16 32 kroma"),
+            Err(OrdonEraro::NevalidaEntjero)
+        );
         assert_eq!(legi_ordono(b"Skribu ion"), Ok(Ordo::Demandi(b"Skribu ion")));
         assert_eq!(legi_ordono(b"demandi ion"), Ok(Ordo::Demandi(b"ion")));
         assert_eq!(legi_ordono(b"demandi"), Err(OrdonEraro::Malplena));

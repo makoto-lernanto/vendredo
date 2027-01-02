@@ -37,4 +37,4 @@ unu pruvo po tasko; la plena plano estas en [PLANO.md](PLANO.md) §7.
 | `offsetoj_en_limoj` | `libvendredo/src/pruvoj/pezoj.rs` | P02: ĉiu sekcio restas ene de la dosiero. |
 | `kontrolsumo` | `libvendredo/src/pruvoj/pezoj.rs` | P03: kontrolsuma kalkulo estas limigita kaj determinisma. |
 | `dimensioj_limaj` | `libvendredo/src/pruvoj/pezoj.rs` | P04: pezaj dimensioj super la statikaj limoj estas malakceptitaj. |
-| `komandparsero_tuteca` | `libvendredo/src/pruvoj/protokolo.rs` | K01: ajna 32-bajta eniglinio donas ordonon aŭ eraron, neniam panikon. |
+| `komandparsero_tuteca` | `libvendredo/src/pruvoj/protokolo.rs` | K01: ĉiu 8-bajta eniglinio donas ordonon aŭ eraron, neniam panikon; komandoj kaj limoj estas plie kontrolataj de unu-testoj. |
