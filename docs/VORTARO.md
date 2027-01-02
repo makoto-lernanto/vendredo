@@ -51,6 +51,10 @@
 | bufro | buffer | entjera tabelo |
 | kesto | crate | ekz. `libvendredo` |
 | permesilo | license | MIT |
+| VRD1 | weight format | peza dosierformato kun `VRD1`-unuaĵo, agordo, kvantigo, sekcioj kaj kontrolsumo |
+| int8-kvantigo | int8 quantization | Q16.16-pezo kvantigita al entjero inter `-128` kaj `127` |
+| ordonparsero | command parser | totala analizo de Esperantaj komandlinioj en `protokolo.rs` |
+| REPL | read-eval-print loop | komandciklo de la `vendredo`-CLI |
 
 ## Reguloj
 

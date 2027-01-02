@@ -33,3 +33,8 @@ unu pruvo po tasko; la plena plano estas en [PLANO.md](PLANO.md) §7.
 | `topk_topp_limoj` | `libvendredo/src/pruvoj/elektilo.rs` | S02: la sojloj de top-k kaj top-p respektas la logitajn kaj probablajn limojn. |
 | `avara_argmax` | `libvendredo/src/pruvoj/elektilo.rs` | S03: avara elekto redonas validan indekson kun la plej granda logito. |
 | `prng_determinismo` | `libvendredo/src/pruvoj/elektilo.rs` | S04: sama 8-bita semo donas saman eligon ĉe sama voko kaj saman staton. |
+| `pesformato_sen_paniko` | `libvendredo/src/pruvoj/pezoj.rs` | P01: VRD1-kapo ne panikas por ajna 64-bajta bufro. |
+| `offsetoj_en_limoj` | `libvendredo/src/pruvoj/pezoj.rs` | P02: ĉiu sekcio restas ene de la dosiero. |
+| `kontrolsumo` | `libvendredo/src/pruvoj/pezoj.rs` | P03: kontrolsuma kalkulo estas limigita kaj determinisma. |
+| `dimensioj_limaj` | `libvendredo/src/pruvoj/pezoj.rs` | P04: pezaj dimensioj super la statikaj limoj estas malakceptitaj. |
+| `komandparsero_tuteca` | `libvendredo/src/pruvoj/protokolo.rs` | K01: ajna 32-bajta eniglinio donas ordonon aŭ eraron, neniam panikon. |

@@ -1,6 +1,6 @@
 # Mejloŝtonoj de Vendredo
 
-> Stato: M2 Transformila motoro finita loke (atendas DI) · Versio de la Cargo-laborloko: 0.2.0
+> Stato: M3 Pezoj kaj komandoj finita loke (atendas DI) · Versio de la Cargo-laborloko: 0.3.0
 
 La normiga plano estas [PLANO.md](PLANO.md). Versia skemo: **Mejloŝtono
 `Mx` → `0.x.y`**; **Fazo `y+1` → `0.x.y`**. La unua stabila eldono post M7
@@ -42,6 +42,19 @@ Eliroj de M2:
 - DI-matrico kun la pruvoj A01–A05, V01–V04 kaj S01–S04 verda;
 - oraj elĉenoj de la ludilo-transformilo, bit-identaj sur `x86_64` kaj `arm64`;
 - `miri-kontroli` kaj `permesiloj-kontroli` verda.
+
+## M3 — Pezoj kaj komandoj (`0.3.x`)
+
+| Fazo | Versio | Enhavo | Stato |
+| --- | --- | --- | --- |
+| 1 | `0.3.0` | VRD1-kapo kaj sekcioj, int8-kvantigo, apartaj Kodo/Vido-agordoj, Esperanta ordonparsero kaj REPL-skeleto kun simulita peza vojo | finita loke; atendas DI |
+
+Eliroj de M3:
+
+- `just kontroli` verda loke;
+- DI-matrico kun la pruvoj P01–P04 kaj K01–K02 verda;
+- oraj elĉenoj de int8-kvantigo kaj VRD1-kapo;
+- `vendredo` REPL funkcias kun simulitaj pezoj.
 
 ## Pruvoj
 

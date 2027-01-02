@@ -1,6 +1,6 @@
 # Vendredo — normiga plano
 
-> **Stato:** aprobita plano; efektivigita ĝis M2 Fazo 1 (`0.2.0`). Ĉi tiu
+> **Stato:** aprobita plano; efektivigita ĝis M3 Fazo 1 (`0.3.0`). Ĉi tiu
 > dokumento difinas la celtabulon, la arĥitekturon, la protokolon kaj la
 > pordegojn de Vendredo. Ĝi estas ĝisdatigata en ĉiu mejloŝtono; la plano
 > estas skribita laŭ la stilo de MiKerno kaj Lumo.

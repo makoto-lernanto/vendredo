@@ -17,6 +17,12 @@ pub enum Eraro {
     NevalidaJetono,
     /// La provizita eligbufro estas tro malgranda.
     NesuficaBufro,
+    /// VRD1-unuaĵo aŭ sekcio ne kongruas kun la dosierformato.
+    MalvalidaPesdosiero,
+    /// La kontrolsumo de peza dosiero ne kongruas.
+    MalkongruaKontrolsumo,
+    /// La versio aŭ kvantigo de peza dosiero ne estas subtenata.
+    NesubtenataPesversio,
 }
 
 /// Rezulto de la kernaj operacioj.

@@ -1,0 +1,22 @@
+[vendredo]
+versio = 1
+kvantigo = "int8"
+agordoj = ["Kodo", "Vido"]
+
+[kodo]
+identigilo = "Kodo"
+tavoloj = 4
+d_modelo = 192
+kapoj = 6
+d_ff = 512
+vortaro = 4096
+kunteksto = 1024
+
+[vido]
+identigilo = "Vido"
+tavoloj = 4
+d_modelo = 192
+kapoj = 6
+d_ff = 512
+vortaro = 4096
+kunteksto = 1024

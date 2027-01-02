@@ -11,8 +11,8 @@ Rust. Ĝi konsistas el du submodeloj:
 Laŭ la homa instrukcio, la **disponilo** de Vendredo mem decidas, kiom da
 pensintenseco (pensunuoj) ricevas Kodo kaj kiom Vido.
 
-> **Statuso:** M2 Transformila motoro — vortaro, tokenizilo, atento, KV-kaŝmemoro, SwiGLU kaj elektilo.
-> **Versio:** 0.2.0 (Cargo-laborloko)
+> **Statuso:** M3 Pezoj kaj komandoj — VRD1, int8-kvantigo, Kodo/Vido-agordoj kaj Esperanta REPL.
+> **Versio:** 0.3.0 (Cargo-laborloko)
 
 La normiga plano estas [docs/PLANO.md](docs/PLANO.md); la terminaro estas
 [docs/VORTARO.md](docs/VORTARO.md); la progreso estas en
