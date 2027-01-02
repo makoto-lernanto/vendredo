@@ -15,9 +15,9 @@ pub enum OrdonEraro {
     NevalidaEntjero,
 }
 
-/// Sintakse analizita ordono.
+/// Sintakse analizita ordono, kies tekstaj argumentoj pruntas la enigon.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub enum Ordo {
+pub enum Ordo<'a> {
     /// Montras helpon.
     Helpo,
     /// Montras version.
@@ -39,11 +39,11 @@ pub enum Ordo {
     /// Pensbuĝeto.
     Penso(u16),
     /// Teksta demando.
-    Demandi([u8; MAKSIMUMA_ORDONO as usize]),
+    Demandi(&'a [u8]),
     /// Legas komandojn el dosiero.
-    Legu([u8; MAKSIMUMA_ORDONO as usize]),
+    Legu(&'a [u8]),
     /// Skribas konversacion al dosiero.
-    Skribu([u8; MAKSIMUMA_ORDONO as usize]),
+    Skribu(&'a [u8]),
 }
 
 fn komanda_peco(linio: &[u8]) -> (&[u8], &[u8]) {
@@ -59,15 +59,6 @@ fn komanda_peco(linio: &[u8]) -> (&[u8], &[u8]) {
     }
 }
 
-fn kopiu_tekston(linio: &[u8]) -> Option<[u8; MAKSIMUMA_ORDONO as usize]> {
-    if linio.is_empty() || linio.len() > MAKSIMUMA_ORDONO as usize {
-        return None;
-    }
-    let mut eligo = [0u8; MAKSIMUMA_ORDONO as usize];
-    eligo[..linio.len()].copy_from_slice(linio);
-    Some(eligo)
-}
-
 fn entjero_peco(longo: &[u8]) -> Option<u16> {
     if longo.is_empty() {
         return None;
@@ -80,6 +71,14 @@ fn entjero_peco(longo: &[u8]) -> Option<u16> {
         valoro = valoro.checked_mul(10)?.checked_add(u32::from(*b - b'0'))?;
     }
     u16::try_from(valoro).ok()
+}
+
+fn argumento_teksta(argumento: &[u8]) -> Result<&[u8], OrdonEraro> {
+    if argumento.is_empty() {
+        Err(OrdonEraro::Malplena)
+    } else {
+        Ok(argumento)
+    }
 }
 
 fn du_entjeroj(argumento: &[u8]) -> Option<(u16, u16)> {
@@ -98,7 +97,7 @@ fn du_entjeroj(argumento: &[u8]) -> Option<(u16, u16)> {
 }
 
 /// Analizas arbitran bajtlinion sen paniko.
-pub fn legi_ordono(linio: &[u8]) -> Result<Ordo, OrdonEraro> {
+pub fn legi_ordono(linio: &[u8]) -> Result<Ordo<'_>, OrdonEraro> {
     if linio.is_empty() {
         return Err(OrdonEraro::Malplena);
     }
@@ -137,18 +136,10 @@ pub fn legi_ordono(linio: &[u8]) -> Result<Ordo, OrdonEraro> {
                 Err(OrdonEraro::NevalidaEntjero)
             }
         }
-        b"demandi" => Ok(Ordo::Demandi(
-            kopiu_tekston(argumento).ok_or(OrdonEraro::TroLonga)?,
-        )),
-        b"legu" => Ok(Ordo::Legu(
-            kopiu_tekston(argumento).ok_or(OrdonEraro::TroLonga)?,
-        )),
-        b"skribu" => Ok(Ordo::Skribu(
-            kopiu_tekston(argumento).ok_or(OrdonEraro::TroLonga)?,
-        )),
-        _ => Ok(Ordo::Demandi(
-            kopiu_tekston(linio).ok_or(OrdonEraro::TroLonga)?,
-        )),
+        b"demandi" => Ok(Ordo::Demandi(argumento_teksta(argumento)?)),
+        b"legu" => Ok(Ordo::Legu(argumento_teksta(argumento)?)),
+        b"skribu" => Ok(Ordo::Skribu(argumento_teksta(argumento)?)),
+        _ => Ok(Ordo::Demandi(linio)),
     }
 }
 
@@ -161,10 +152,10 @@ mod testoj {
         assert_eq!(legi_ordono(b"helpo"), Ok(Ordo::Helpo));
         assert_eq!(legi_ordono(b"penso alta"), Ok(Ordo::Penso(64)));
         assert_eq!(legi_ordono(b"divido 16 32"), Ok(Ordo::Divido(16, 32)));
-        assert_eq!(
-            legi_ordono(b"Skribu ion"),
-            Ok(Ordo::Demandi(kopiu_tekston(b"Skribu ion").unwrap()))
-        );
+        assert_eq!(legi_ordono(b"Skribu ion"), Ok(Ordo::Demandi(b"Skribu ion")));
+        assert_eq!(legi_ordono(b"demandi ion"), Ok(Ordo::Demandi(b"ion")));
+        assert_eq!(legi_ordono(b"demandi"), Err(OrdonEraro::Malplena));
+        assert_eq!(legi_ordono(b"legu "), Err(OrdonEraro::Malplena));
     }
 
     #[test]

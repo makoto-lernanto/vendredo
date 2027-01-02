@@ -116,17 +116,17 @@ fn traktu_ordono(linio: &str, stato: &mut Stato) -> bool {
             }
         }
         Ok(Ordo::Demandi(teksto)) => {
-            let teksto = teksto_el(&teksto);
+            let teksto = teksto_el(teksto);
             println!("[simulita pezo] {teksto}");
         }
         Ok(Ordo::Legu(vojo)) => {
-            let vojo = teksto_el(&vojo);
+            let vojo = teksto_el(vojo);
             if let Err(eraro) = traktu_dosieron(&vojo, stato) {
                 eprintln!("vendredo: ne povas legi «{vojo}»: {eraro}");
             }
         }
         Ok(Ordo::Skribu(vojo)) => {
-            let vojo = teksto_el(&vojo);
+            let vojo = teksto_el(vojo);
             if let Err(eraro) = std::fs::write(&vojo, b"Vendredo 0.3.0\n") {
                 eprintln!("vendredo: ne povas skribi «{vojo}»: {eraro}");
             }
